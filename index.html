@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นํ้ากัญชาสุขสันต์</title>
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --accent-green: #4caf50;
+            --bg-color: #f9fbf9;
+            --text-color: #333333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 2px solid var(--light-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 10px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .size-options {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #ddd;
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .size-btn.selected {
+            border-color: var(--primary-green);
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--accent-green);
+        }
+
+        /* Checkout Page Styles */
+        .checkout-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .order-summary {
+            background-color: var(--light-green);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--white);
+            border-top: 1px solid #e0e0e0;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo" onclick="switchPage('home', event)">นํ้ากัญชาสุขสันต์</div>
+        <nav>
+            <a class="nav-link active" onclick="switchPage('home', event)">หน้าแรก</a>
+            <a class="nav-link" onclick="switchPage('best-seller', event)">สินค้าขายดี</a>
+            <a class="nav-link" onclick="switchPage('checkout', event)">สั่งซื้อสินค้า</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- หน้าที่ 1: หน้าแรก (รวมสินค้าทั้งหมด 6 ตัวเลือก) -->
+        <section id="home" class="page active">
+            <h2 class="page-title">สินค้าทั้งหมดของเรา</h2>
+            <div class="product-grid" id="all-products">
+                <!-- สินค้าจะถูกเรนเดอร์ด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้าที่ 2: สินค้าขายดี (เรียงตามความชอบ/ยอดนิยม) -->
+        <section id="best-seller" class="page">
+            <h2 class="page-title">⭐ สินค้าขายดีประจำร้าน</h2>
+            <div class="product-grid" id="best-products">
+                <!-- สินค้าขายดีจะถูกเรนเดอร์ด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้าที่ 3: สั่งซื้อสินค้า (จำลองการสั่งซื้อ) -->
+        <section id="checkout" class="page">
+            <h2 class="page-title">ยืนยันการสั่งซื้อสินค้า</h2>
+            <div class="checkout-container">
+                <div class="order-summary" id="order-summary-box">
+                    <p><strong>สินค้าที่เลือก:</strong> <span id="summary-item">ยังไม่ได้เลือกสินค้า</span></p>
+                    <p><strong>ขนาด:</strong> <span id="summary-size">-</span></p>
+                    <p><strong>ราคารวม:</strong> <span id="summary-price">0</span> บาท</p>
+                </div>
+                <form onsubmit="handleCheckout(event)">
+                    <div class="form-group">
+                        <label>ชื่อ-นามสกุล ผู้รับ</label>
+                        <input type="text" required placeholder="กรอกชื่อของคุณ">
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์โทรศัพท์</label>
+                        <input type="tel" required placeholder="กรอกเบอร์โทรศัพท์">
+                    </div>
+                    <div class="form-group">
+                        <label>ที่อยู่ในการจัดส่ง</label>
+                        <textarea rows="3" required placeholder="กรอกที่อยู่จัดส่ง"></textarea>
+                    </div>
+                    <button type="submit" class="buy-btn" style="width: 100%; padding: 12px; font-size: 1.1rem;">ยืนยันการสั่งซื้อ (จำลอง)</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 นํ้ากัญชาสุขสันต์. สงวนลิขสิทธิ์ทุกประการ</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ข้อมูลสินค้าทั้ง 6 ตัวเลือก
+        const products = [
+            { id: 1, name: "น้ำกัญชาสูตรดั้งเดิม (Original)", img: "https://i.ibb.co/jZk0cPyF/5.webp", rank: 2 },
+            { id: 2, name: "น้ำกัญชาผสมน้ำผึ้งมะนาว", img: "https://i.ibb.co/JjcyjNh5/4.webp", rank: 1 }, // ขายดีอันดับ 1
+            { id: 3, name: "น้ำกัญชาออแกนิกส์ ชาเขียว", img: "https://i.ibb.co/DDyXxm2M/3.webp", rank: 4 },
+            { id: 4, name: "น้ำกัญชาโซดา ซ่าสดชื่น", img: "https://i.ibb.co/jZk0cPyF/5.webp", rank: 3 },
+            { id: 5, name: "น้ำกัญชารสเบอร์รี่รวม", img: "https://i.ibb.co/JjcyjNh5/4.webp", rank: 5 },
+            { id: 6, name: "น้ำกัญชาสูตรเข้มข้นพิเศษ", img: "https://i.ibb.co/DDyXxm2M/3.webp", rank: 6 }
+        ];
+
+        // เก็บสถานะการเลือกสินค้าปัจจุบัน
+        let selectedOrder = {
+            name: "",
+            size: "ขวดใหญ่",
+            price: 60
+        };
+
+        // ฟังก์ชันสลับหน้าเว็บ
+        function switchPage(pageId, event) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            if(event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+
+        // สร้างการแสดงผลรายการสินค้า
+        function renderProducts() {
+            // หน้าแรก (แสดงปกติ)
+            const homeContainer = document.getElementById('all-products');
+            homeContainer.innerHTML = generateProductHTML(products);
+
+            // หน้าสินค้าขายดี (เรียงตามลำดับความชอบ/rank)
+            const bestContainer = document.getElementById('best-products');
+            const sortedProducts = [...products].sort((a, b) => a.rank - b.rank);
+            bestContainer.innerHTML = generateProductHTML(sortedProducts);
+        }
+
+        // สร้าง HTML สำหรับการ์ดสินค้า
+        function generateProductHTML(list) {
+            return list.map(item => `
+                <div class="product-card">
+                    <img src="${item.img}" alt="${item.name}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-name">${item.name}</div>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="changeSize(${item.id}, 'เล็ก', 30, this)">ขวดเล็ก (30.-)</button>
+                            <button class="size-btn selected" onclick="changeSize(${item.id}, 'ใหญ่', 60, this)">ขวดใหญ่ (60.-)</button>
+                        </div>
+                        <div class="product-price" id="price-${item.id}">ราคา: 60 บาท</div>
+                        <button class="buy-btn" onclick="selectAndBuy('${item.name}', ${item.id})">สั่งซื้อสินค้านี้</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // เปลี่ยนขนาดสินค้าและราคา
+        function changeSize(productId, size, price, btnElement) {
+            // เปลี่ยนสถานะปุ่มที่เลือกใน card เดียวกัน
+            const card = btnElement.closest('.product-card');
+            card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+
+            // อัปเดตราคาที่แสดง
+            card.querySelector(`#price-${productId}`).innerText = `ราคา: ${price} บาท`;
+
+            // บันทึกชั่วคราวเผื่อกดสั่งซื้อ
+            card.dataset.selectedSize = size;
+            card.dataset.selectedPrice = price;
+        }
+
+        // กดสั่งซื้อเพื่อวิ่งไปหน้าสรุป
+        function selectAndBuy(productName, productId) {
+            // ค้นหาการ์ดสินค้านั้นเพื่อดึงขนาดและราคาที่ผู้ใช้เลือกไว้
+            const cards = document.querySelectorAll('.product-card');
+            // เนื่องจากเราเรนเดอร์หลายที่ ค้นหาผ่าน event หรือค่าดีฟอลต์
+            let size = "ขวดใหญ่";
+            let price = 60;
+
+            event.target.closest('.product-card').querySelectorAll('.size-btn').forEach(b => {
+                if(b.classList.contains('selected')) {
+                    size = b.innerText.includes('เล็ก') ? 'ขวดเล็ก' : 'ขวดใหญ่';
+                    price = size === 'ขวดเล็ก' ? 30 : 60;
+                }
+            });
+
+            selectedOrder = { name: productName, size: size, price: price };
+
+            // อัปเดตข้อมูลหน้าสั่งซื้อ
+            document.getElementById('summary-item').innerText = selectedOrder.name;
+            document.getElementById('summary-size').innerText = selectedOrder.size;
+            document.getElementById('summary-price').innerText = selectedOrder.price;
+
+            // สลับไปหน้าสั่งซื้อ
+            switchPage('checkout');
+            document.querySelectorAll('.nav-link').forEach(l => {
+                if(l.innerText.includes('สั่งซื้อสินค้า')) l.classList.add('active');
+                else l.classList.remove('active');
+            });
+        }
+
+        // จัดการเมื่อกดปุ่มยืนยันสั่งซื้อ
+        function handleCheckout(event) {
+            event.preventDefault();
+            alert(`🎉 สั่งซื้อสำเร็จ!\nสินค้า: ${selectedOrder.name} (${selectedOrder.size})\nยอดรวม: ${selectedOrder.price} บาท\n(นี่คือระบบจำลองการสั่งซื้อ ไม่เสียเงินจริงครับ)`);
+            switchPage('home');
+        }
+
+        // เริ่มต้นโหลดสินค้าเมื่อเปิดเว็บ
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
